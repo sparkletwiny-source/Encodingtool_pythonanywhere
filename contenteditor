@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,19 +14,19 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f1f3f8;
+    background: #f3f5f9;
     color: #222;
 }
 
 .container {
-    max-width: 1450px;
+    max-width: 1400px;
     margin: auto;
 }
 
 h1 {
     text-align: center;
     color: #263b60;
-    margin-bottom: 22px;
+    margin: 0 0 22px;
 }
 
 .main {
@@ -38,11 +37,10 @@ h1 {
 
 .panel {
     min-width: 0;
-    background: #fff;
+    background: white;
     padding: 20px;
-    border-radius: 11px;
-    box-shadow: 0 2px 12px #00000012;
-    min-height: 650px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000012;
 }
 
 h2 {
@@ -52,14 +50,14 @@ h2 {
 }
 
 .field {
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 label {
     display: block;
     margin-bottom: 6px;
-    font-size: 14px;
     font-weight: bold;
+    font-size: 14px;
 }
 
 input,
@@ -85,14 +83,13 @@ textarea {
     resize: vertical;
     min-height: 320px;
     line-height: 1.5;
-    overflow-wrap: anywhere;
 }
 
 #output {
     min-height: 500px;
+    white-space: pre;
+    overflow: auto;
     background: #fafbfe;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
 .buttons {
@@ -103,13 +100,13 @@ textarea {
 }
 
 button {
-    border: none;
+    border: 0;
     border-radius: 5px;
-    padding: 12px 16px;
-    background: #356ae6;
-    color: white;
-    font-weight: bold;
+    padding: 11px 15px;
     cursor: pointer;
+    font-weight: bold;
+    color: white;
+    background: #356ae6;
 }
 
 button:hover {
@@ -121,7 +118,7 @@ button:hover {
 }
 
 .status {
-    margin-top: 13px;
+    margin-top: 12px;
     font-size: 13px;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -129,12 +126,12 @@ button:hover {
 
 .note {
     font-size: 12px;
-    color: #526176;
+    color: #666;
     line-height: 1.5;
     margin-top: 12px;
 }
 
-@media(max-width: 850px) {
+@media (max-width: 850px) {
     .main {
         grid-template-columns: 1fr;
     }
@@ -151,551 +148,267 @@ button:hover {
 </head>
 
 <body>
-
 <div class="container">
 
-<h1>Email Header Replacer</h1>
+    <h1>Email Header Replacer</h1>
 
-<div class="main">
+    <div class="main">
 
-<section class="panel">
+        <!-- LEFT PANEL -->
+        <section class="panel">
+            <h2>Input</h2>
 
-<h2>Input</h2>
+            <div class="field">
+                <label for="subject">Subject</label>
+                <select id="subject">
+                    <option>{sub}</option>
+                    <option>{rand3}</option>
+                    <option>{rand4}</option>
+                    <option>{rand5}</option>
+                    <option>{rand8}</option>
+                    <option>{rand10}</option>
+                    <option>{rand15}</option>
+                    <option>{rand20}</option>
+                    <option>{rand25}</option>
+                    <option>{rand30}</option>
+                    <option>{rand35}</option>
+                    <option>{rand40}</option>
+                    <option>{rand45}</option>
+                    <option>{rand50}</option>
+                    <option>{rand64}</option>
+                    <option>{rand100}</option>
+                    <option>{math3}</option>
+                    <option>{math4}</option>
+                    <option>{math5}</option>
+                    <option>{math6}</option>
+                    <option>{math7}</option>
+                    <option>{math8}</option>
+                    <option>{math9}</option>
+                    <option>{math10}</option>
+                    <option>{math15}</option>
+                    <option>{math20}</option>
+                    <option>{math25}</option>
+                    <option>{math30}</option>
+                    <option>{math35}</option>
+                    <option>{math40}</option>
+                    <option>{math45}</option>
+                    <option>{math50}</option>
+                    <option>{math64}</option>
+                    <option>{math100}</option>
+                    <option>{int1}</option>
+                    <option>{int2}</option>
+                    <option>{int3}</option>
+                    <option>{int4}</option>
+                    <option>{int5}</option>
+                </select>
+            </div>
 
-<div class="field">
-<label for="subject">Subject</label>
-<select id="subject">
-<option>{sub}</option>
-<option>{rand3}</option>
-<option>{rand4}</option>
-<option>{rand5}</option>
-<option>{rand8}</option>
-<option>{rand10}</option>
-<option>{rand15}</option>
-<option>{rand20}</option>
-<option>{rand25}</option>
-<option>{rand30}</option>
-<option>{rand35}</option>
-<option>{rand40}</option>
-<option>{rand45}</option>
-<option>{rand50}</option>
-<option>{rand64}</option>
-<option>{rand100}</option>
-<option>{math3}</option>
-<option>{math4}</option>
-<option>{math5}</option>
-<option>{math6}</option>
-<option>{math7}</option>
-<option>{math8}</option>
-<option>{math9}</option>
-<option>{math10}</option>
-<option>{math15}</option>
-<option>{math20}</option>
-<option>{math25}</option>
-<option>{math30}</option>
-<option>{math35}</option>
-<option>{math40}</option>
-<option>{math45}</option>
-<option>{math50}</option>
-<option>{math64}</option>
-<option>{math100}</option>
-<option>{int1}</option>
-<option>{int2}</option>
-<option>{int3}</option>
-<option>{int4}</option>
-<option>{int5}</option>
-</select>
+            <div class="field">
+                <label for="from">From Name</label>
+                <select id="from">
+                    <option>{from}</option>
+                    <option>{rand3}</option>
+                    <option>{rand4}</option>
+                    <option>{rand5}</option>
+                    <option>{rand8}</option>
+                    <option>{rand10}</option>
+                    <option>{rand15}</option>
+                    <option>{rand20}</option>
+                    <option>{rand25}</option>
+                    <option>{rand30}</option>
+                    <option>{rand35}</option>
+                    <option>{rand40}</option>
+                    <option>{rand45}</option>
+                    <option>{rand50}</option>
+                    <option>{rand64}</option>
+                    <option>{rand100}</option>
+                    <option>{math3}</option>
+                    <option>{math4}</option>
+                    <option>{math5}</option>
+                    <option>{math6}</option>
+                    <option>{math7}</option>
+                    <option>{math8}</option>
+                    <option>{math9}</option>
+                    <option>{math10}</option>
+                    <option>{math15}</option>
+                    <option>{math20}</option>
+                    <option>{math25}</option>
+                    <option>{math30}</option>
+                    <option>{math35}</option>
+                    <option>{math40}</option>
+                    <option>{math45}</option>
+                    <option>{math50}</option>
+                    <option>{math64}</option>
+                    <option>{math100}</option>
+                    <option>{int1}</option>
+                    <option>{int2}</option>
+                    <option>{int3}</option>
+                    <option>{int4}</option>
+                    <option>{int5}</option>
+                    <option>{type2}</option>
+                    <option>{type3}</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="listid">List ID</label>
+                <select id="listid">
+                    <option>{listid}</option>
+                    <option>{fromemail}</option>
+                    <option>{type2}</option>
+                    <option>{type3}</option>
+                    <option>{type2}@{listid}</option>
+                    <option>{type3}@{listid}</option>
+                    <option>{listid}@{type2}</option>
+                    <option>{listid}@{type3}</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="to">To</label>
+                <input id="to" value="{to}">
+            </div>
+
+            <div class="field">
+                <label for="date">Date</label>
+                <input id="date" value="{hdt}">
+            </div>
+
+            <div class="field">
+                <label for="emailInput">Complete EML Content</label>
+                <textarea
+                    id="emailInput"
+                    placeholder="Paste your complete .eml content here..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div class="buttons">
+                <button onclick="processEmail()">Process Email</button>
+                <button class="secondary" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <p class="note">
+                Existing Subject, From, List-ID, To and Date headers are
+                updated only when present. Missing headers are not added.
+                Other headers and email content are preserved except for
+                the specified style closing tags and final MIME boundary.
+            </p>
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <section class="panel">
+            <h2>Processed Output</h2>
+
+            <div class="field">
+                <label for="output">Output EML</label>
+                <textarea
+                    id="output"
+                    readonly
+                    placeholder="Processed output will appear here..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div class="buttons">
+                <button onclick="copyOutput()">Copy Output</button>
+                <button onclick="downloadEML()">Download EML</button>
+                <button onclick="downloadTXT()">Download TXT</button>
+            </div>
+
+            <div id="status" class="status" role="status"></div>
+        </section>
+
+    </div>
 </div>
-
-<div class="field">
-<label for="from">From Name</label>
-<select id="from">
-<option>{from}</option>
-<option>{rand3}</option>
-<option>{rand4}</option>
-<option>{rand5}</option>
-<option>{rand8}</option>
-<option>{rand10}</option>
-<option>{rand15}</option>
-<option>{rand20}</option>
-<option>{rand25}</option>
-<option>{rand30}</option>
-<option>{rand35}</option>
-<option>{rand40}</option>
-<option>{rand45}</option>
-<option>{rand50}</option>
-<option>{rand64}</option>
-<option>{rand100}</option>
-<option>{math3}</option>
-<option>{math4}</option>
-<option>{math5}</option>
-<option>{math6}</option>
-<option>{math7}</option>
-<option>{math8}</option>
-<option>{math9}</option>
-<option>{math10}</option>
-<option>{math15}</option>
-<option>{math20}</option>
-<option>{math25}</option>
-<option>{math30}</option>
-<option>{math35}</option>
-<option>{math40}</option>
-<option>{math45}</option>
-<option>{math50}</option>
-<option>{math64}</option>
-<option>{math100}</option>
-<option>{int1}</option>
-<option>{int2}</option>
-<option>{int3}</option>
-<option>{int4}</option>
-<option>{int5}</option>
-<option>{type2}</option>
-<option>{type3}</option>
-</select>
-</div>
-
-<div class="field">
-<label for="listid">List ID</label>
-<select id="listid">
-<option>{listid}</option>
-<option>{fromemail}</option>
-<option>{type2}</option>
-<option>{type3}</option>
-<option>{type2}@{listid}</option>
-<option>{type3}@{listid}</option>
-<option>{listid}@{type2}</option>
-<option>{listid}@{type3}</option>
-</select>
-</div>
-
-<div class="field">
-<label for="to">To</label>
-<input id="to" value="{to}">
-</div>
-
-<div class="field">
-<label for="date">Date</label>
-<input id="date" value="{hdt}">
-</div>
-
-<div class="field">
-<label for="emailInput">Complete EML Content</label>
-<textarea
-id="emailInput"
-placeholder="Paste complete EML or Base64 content here..."
-spellcheck="false"
-></textarea>
-</div>
-
-<div class="buttons">
-<button onclick="processEmail()">Process Email</button>
-<button class="secondary" onclick="clearAll()">Clear All</button>
-</div>
-
-<p class="note">
-Base64 HTML/Text is decoded automatically before header replacement.
-List-ID header is removed from output.
-</p>
-
-</section>
-
-
-<section class="panel">
-
-<h2>Processed Output</h2>
-
-<div class="field">
-<label for="output">Output EML</label>
-<textarea
-id="output"
-readonly
-placeholder="Processed output will appear here..."
-spellcheck="false"
-></textarea>
-</div>
-
-<div class="buttons">
-<button onclick="copyOutput()">Copy Output</button>
-<button onclick="downloadEML()">Download EML</button>
-<button onclick="downloadTXT()">Download TXT</button>
-</div>
-
-<div id="status" class="status"></div>
-
-</section>
-
-</div>
-</div>
-
 
 <script>
-
-// ======================================
-// BASIC HELPERS
-// ======================================
+"use strict";
 
 function normalizeLineEndings(text) {
     return text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
 }
 
-function setStatus(message, success = true) {
-    const status = document.getElementById("status");
-    status.style.color = success ? "#267346" : "#d64545";
-    status.textContent = message;
-}
+/*
+ * Detect the header/body separator.
+ * Supports CRLF, LF and CR line endings.
+ */
+function splitEmail(raw) {
 
+    const normalized = normalizeLineEndings(raw);
+    const separatorRegex = /\n[ \t]*\n/;
+    const separatorMatch = separatorRegex.exec(normalized);
 
-// ======================================
-// PASTE HANDLER
-// ======================================
+    if (separatorMatch) {
 
-document.getElementById("emailInput")
-.addEventListener("paste", function(event) {
+        const index = separatorMatch.index;
 
-    event.preventDefault();
-
-    const pastedText = event.clipboardData
-        ? event.clipboardData.getData("text")
-        : "";
-
-    const cleaned = pastedText
-        .replace(/<\/style\s*>/gi, "")
-        .replace(/\s+$/, "");
-
-    const finalText =
-        cleaned + (cleaned ? "\n" : "") + "</style>";
-
-    const start = this.selectionStart;
-    const end = this.selectionEnd;
-
-    this.value =
-        this.value.substring(0, start) +
-        finalText +
-        this.value.substring(end);
-
-    const cursor = start + finalText.length;
-    this.setSelectionRange(cursor, cursor);
-});
-
-
-// ======================================
-// STYLE TAG HELPERS
-// ======================================
-
-function removeStyleClosings(text) {
-    return text.replace(/<\/style\s*>/gi, "").trim();
-}
-
-function addFinalStyleClosing(text) {
-    return removeStyleClosings(text) + "\n</style>";
-}
-
-
-// ======================================
-// BASE64 DECODER
-// ======================================
-
-function decodeBase64Content(content) {
-
-    try {
-
-        let clean = content
-            .replace(/<\/style\s*>/gi, "")
-            .replace(/[\r\n\t ]/g, "")
-            .replace(/-/g, "+")
-            .replace(/_/g, "/");
-
-        clean = clean.replace(/=+$/, "");
-
-        if (!clean || clean.length % 4 === 1) {
-            return null;
-        }
-
-        const remainder = clean.length % 4;
-
-        if (remainder > 0) {
-            clean += "=".repeat(4 - remainder);
-        }
-
-        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) {
-            return null;
-        }
-
-        const binary = atob(clean);
-
-        const bytes = Uint8Array.from(
-            binary,
-            char => char.charCodeAt(0)
-        );
-
-        try {
-            return new TextDecoder("utf-8", {
-                fatal: true
-            }).decode(bytes);
-        } catch (error) {
-            return new TextDecoder("windows-1252").decode(bytes);
-        }
-
-    } catch (error) {
-        return null;
-    }
-}
-
-
-// ======================================
-// RAW BASE64 DETECTION
-// ======================================
-
-function isRawBase64(text) {
-
-    let clean = text
-        .replace(/<\/style\s*>/gi, "")
-        .replace(/\s/g, "");
-
-    if (clean.length < 40) {
-        return false;
+        return {
+            headers: normalized.slice(0, index),
+            body: normalized.slice(index + separatorMatch[0].length),
+            separator: "\n\n"
+        };
     }
 
-    clean = clean.replace(/=+$/, "");
+    /*
+     * Fallback for pasted email content without a blank line.
+     */
+    const lines = normalized.split("\n");
+    const headerLines = [];
 
-    if (clean.length % 4 === 1) {
-        return false;
-    }
+    let foundHeader = false;
+    let bodyStart = -1;
 
-    return /^[A-Za-z0-9+/_-]+$/.test(clean);
-}
+    const isHeaderLine = line => /^[!-9;-~]+:/.test(line);
 
-function decodeRawBase64(text) {
+    for (let i = 0; i < lines.length; i++) {
 
-    const cleaned = removeStyleClosings(text);
+        const line = lines[i];
 
-    if (!isRawBase64(cleaned)) {
+        if (line.trim() === "") {
+
+            if (foundHeader) {
+                bodyStart = i + 1;
+                break;
+            }
+
+            continue;
+        }
+
+        if (/^[ \t]/.test(line) && foundHeader) {
+            headerLines.push(line);
+            continue;
+        }
+
+        if (isHeaderLine(line)) {
+            headerLines.push(line);
+            foundHeader = true;
+            continue;
+        }
+
+        if (foundHeader) {
+            bodyStart = i;
+            break;
+        }
+
         return null;
     }
 
-    return decodeBase64Content(cleaned);
-}
-
-
-// ======================================
-// MIME HELPERS
-// ======================================
-
-function splitMimeEntity(raw) {
-
-    const separator = /\n[ \t]*\n/.exec(raw);
-
-    if (!separator) {
+    if (!foundHeader) {
         return null;
     }
-
-    const index = separator.index;
 
     return {
-        headers: raw.slice(0, index),
-        body: raw.slice(index + separator[0].length)
+        headers: headerLines.join("\n"),
+        body: bodyStart >= 0 ? lines.slice(bodyStart).join("\n") : "",
+        separator: "\n\n"
     };
 }
 
-function unfoldHeaders(headers) {
-    return headers.replace(/\n[ \t]+/g, " ");
-}
-
-function getBoundary(headers) {
-
-    const match = headers.match(
-        /boundary\s*=\s*(?:"([^"]+)"|'([^']+)'|([^;\s]+))/i
-    );
-
-    return match
-        ? (match[1] || match[2] || match[3])
-        : null;
-}
-
-
-// ======================================
-// MIME BASE64 PROCESSING
-// ======================================
-
-function processMimeEntity(raw, depth = 0) {
-
-    if (depth > 12) {
-        return raw;
-    }
-
-    const entity = splitMimeEntity(raw);
-
-    if (!entity) {
-        return raw;
-    }
-
-    let headers = entity.headers;
-    let body = entity.body;
-
-    const unfolded = unfoldHeaders(headers);
-
-    const contentTypeMatch = unfolded.match(
-        /^Content-Type\s*:\s*([^;\n]+)/im
-    );
-
-    const contentType = contentTypeMatch
-        ? contentTypeMatch[1].trim().toLowerCase()
-        : "";
-
-    const boundary = getBoundary(unfolded);
-
-
-    // MULTIPART PROCESSING
-
-    if (boundary) {
-
-        const lines = body.split("\n");
-        const output = [];
-
-        let currentPart = [];
-        let insidePart = false;
-
-        const boundaryStart = "--" + boundary;
-        const boundaryEnd = boundaryStart + "--";
-
-        function flushPart() {
-
-            if (!currentPart.length) {
-                return;
-            }
-
-            const part = currentPart.join("\n");
-
-            if (part.trim()) {
-                output.push(
-                    processMimeEntity(part, depth + 1)
-                );
-            }
-
-            currentPart = [];
-        }
-
-        for (const line of lines) {
-
-            const trimmed = line.trim();
-
-            if (
-                trimmed === boundaryStart ||
-                trimmed === boundaryEnd
-            ) {
-
-                flushPart();
-
-                insidePart = trimmed !== boundaryEnd;
-
-                continue;
-            }
-
-            if (insidePart) {
-                currentPart.push(line);
-            }
-        }
-
-        flushPart();
-
-        const remainingHeaders = headers
-            .split("\n")
-            .filter(line =>
-                !/^Content-Type\s*:/i.test(line) &&
-                !/^Content-Transfer-Encoding\s*:/i.test(line)
-            )
-            .join("\n");
-
-        return (
-            remainingHeaders +
-            (remainingHeaders ? "\n\n" : "") +
-            output.join("\n\n")
-        );
-    }
-
-
-    // ATTACHMENT DETECTION
-
-    const isAttachment =
-        /Content-Disposition\s*:\s*attachment/i.test(unfolded) ||
-        /filename\s*=/i.test(unfolded);
-
-
-    // TEXT CONTENT DETECTION
-
-    const isTextContent =
-        contentType.startsWith("text/") ||
-        contentType.includes("html") ||
-        contentType.includes("xml") ||
-        contentType.includes("json");
-
-
-    // BASE64 HEADER DETECTION
-
-    const isBase64Header =
-        /^Content-Transfer-Encoding\s*:\s*base64\s*$/im.test(headers);
-
-
-    // DECODE TEXT/HTML BASE64
-
-    if (
-        isBase64Header &&
-        isTextContent &&
-        !isAttachment
-    ) {
-
-        const decoded = decodeBase64Content(body);
-
-        if (decoded !== null) {
-
-            body = decoded;
-
-            headers = headers.replace(
-                /^Content-Transfer-Encoding\s*:\s*base64\s*$/im,
-                "Content-Transfer-Encoding: 7bit"
-            );
-        }
-    }
-
-    return headers + "\n\n" + body;
-}
-
-
-// ======================================
-// REMOVE LIST-ID HEADER
-// ======================================
-
-function removeListIdHeader(headers) {
-
-    const lines = headers.split("\n");
-    const result = [];
-
-    let skipContinuation = false;
-
-    for (const line of lines) {
-
-        if (/^[ \t]/.test(line) && skipContinuation) {
-            continue;
-        }
-
-        skipContinuation = false;
-
-        if (/^List-ID\s*:/i.test(line)) {
-            skipContinuation = true;
-            continue;
-        }
-
-        result.push(line);
-    }
-
-    return result.join("\n");
-}
-
-
-// ======================================
-// HEADER REPLACEMENT
-// ======================================
-
+/*
+ * Update an existing header only.
+ * Does not add missing headers.
+ */
 function updateExistingHeader(headers, headerName, newValue) {
 
     const lines = headers.split("\n");
@@ -716,18 +429,11 @@ function updateExistingHeader(headers, headerName, newValue) {
 
         if (colonIndex > 0) {
 
-            const currentName = line
-                .slice(0, colonIndex)
-                .trim();
+            const currentName = line.slice(0, colonIndex).trim();
 
-            if (
-                currentName.toLowerCase() ===
-                headerName.toLowerCase()
-            ) {
+            if (currentName.toLowerCase() === headerName.toLowerCase()) {
 
-                result.push(
-                    currentName + ": " + newValue
-                );
+                result.push(currentName + ": " + newValue);
 
                 updated = true;
                 skipContinuation = true;
@@ -739,135 +445,259 @@ function updateExistingHeader(headers, headerName, newValue) {
         result.push(line);
     }
 
-    if (!updated) {
-        result.push(headerName + ": " + newValue);
-    }
-
     return {
         headers: result.join("\n"),
         updated: updated
     };
 }
 
+/*
+ * STYLE AND FINAL BOUNDARY PROCESSOR
+ *
+ * 1. Remove only the LAST non-empty MIME closing boundary.
+ * 2. Preserve all previous boundary lines.
+ * 3. Remove all </style> closing tags.
+ * 4. Add exactly one </style> at the end.
+ */
+function processStyleClosingTags(body) {
 
-// ======================================
-// SPLIT EMAIL
-// ======================================
+    // Normalize line endings
+    let cleaned = normalizeLineEndings(body);
 
-function splitEmail(raw) {
+    // Remove trailing whitespace temporarily
+    cleaned = cleaned.replace(/[ \t\r\n]+$/, "");
 
-    const separator = /\n[ \t]*\n/.exec(raw);
+    const lines = cleaned.split("\n");
 
-    if (!separator) {
-        return null;
+    /*
+     * Remove only the final MIME closing boundary.
+     * Previous boundary lines remain untouched.
+     */
+    if (lines.length > 0) {
+
+        const lastLine = lines[lines.length - 1];
+
+        if (/^--.+--[ \t]*$/.test(lastLine)) {
+            lines.pop();
+        }
     }
 
-    const index = separator.index;
+    cleaned = lines.join("\n");
+
+    // Remove all existing closing style tags
+    cleaned = cleaned.replace(/<\/style\s*>/gi, "");
+
+    // Remove trailing spaces and line breaks
+    cleaned = cleaned.replace(/[ \t\r\n]+$/, "");
+
+    // Add exactly one closing style tag at the final line
+    return cleaned + "\n</style>";
+}
+
+
+/*
+ * Decode BASE64 only inside MIME parts that declare
+ * Content-Transfer-Encoding: base64.
+ *
+ * Other MIME parts and their content are left unchanged.
+ */
+function decodeBase64MimeParts(topHeaders, body) {
+
+    // Read the multipart boundary from the top-level Content-Type header.
+    const contentTypeMatch = topHeaders.match(
+        /^Content-Type\s*:[\s\S]*?boundary\s*=\s*(?:"([^"]+)"|([^;\s]+))/im
+    );
+
+    const boundary = contentTypeMatch
+        ? (contentTypeMatch[1] || contentTypeMatch[2])
+        : null;
+
+    // If this is not multipart content, only decode when the main
+    // message header itself explicitly declares Base64.
+    if (!boundary) {
+
+        if (!/^Content-Transfer-Encoding\s*:\s*base64\s*$/im.test(topHeaders)) {
+            return {
+                body: body,
+                decodedCount: 0
+            };
+        }
+
+        // Decode the single-part email and return its updated headers.
+        const decoded = decodeOneBase64Part(topHeaders, body);
+
+        return {
+            headers: decoded.headers,
+            body: decoded.body,
+            decodedCount: 1
+        };
+    }
+
+    const marker = "--" + boundary;
+    const lines = normalizeLineEndings(body).split("\n");
+    const output = [];
+    let currentPart = [];
+    let decodedCount = 0;
+    let insidePart = false;
+
+    function flushPart() {
+
+        if (!currentPart.length) return;
+
+        const partText = currentPart.join("\n");
+        const separatorMatch = /\n[ \t]*\n/.exec(partText);
+
+        if (!separatorMatch) {
+            output.push(partText);
+            currentPart = [];
+            return;
+        }
+
+        const splitAt = separatorMatch.index;
+        const partHeaders = partText.slice(0, splitAt);
+        const partBody = partText.slice(
+            splitAt + separatorMatch[0].length
+        );
+
+        if (/^Content-Transfer-Encoding\s*:\s*base64\s*$/im.test(partHeaders)) {
+
+            const decoded = decodeOneBase64Part(partHeaders, partBody);
+
+            output.push(
+                decoded.headers +
+                separatorMatch[0] +
+                decoded.body
+            );
+
+            decodedCount++;
+
+        } else {
+            output.push(partText);
+        }
+
+        currentPart = [];
+    }
+
+    for (const line of lines) {
+
+        const trimmedLine = line.trim();
+
+        if (trimmedLine === marker || trimmedLine === marker + "--") {
+
+            if (insidePart) {
+                flushPart();
+            }
+
+            output.push(line);
+            insidePart = trimmedLine === marker;
+
+        } else if (insidePart) {
+
+            currentPart.push(line);
+
+        } else {
+
+            // Preserve any preamble before the first MIME boundary.
+            output.push(line);
+        }
+    }
+
+    if (insidePart) {
+        flushPart();
+    }
 
     return {
-        headers: raw.slice(0, index),
-        body: raw.slice(index + separator[0].length)
+        body: output.join("\n"),
+        decodedCount: decodedCount
     };
 }
 
+/*
+ * Decode one Base64 MIME part and change only its CTE header to 7bit.
+ */
+function decodeOneBase64Part(partHeaders, encodedBody) {
 
-// ======================================
-// REMOVE MIME BOUNDARY LINES
-// ======================================
+    const compactBase64 = encodedBody.replace(/\s+/g, "");
 
-function removeBoundaryLines(text) {
+    if (!compactBase64) {
+        throw new Error("A MIME part declares Base64 but contains no encoded content.");
+    }
 
-    return text.replace(
-        /^[ \t]*--[^\r\n]+--?[ \t]*$/gm,
-        ""
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(compactBase64) ||
+        compactBase64.length % 4 === 1) {
+
+        throw new Error("Invalid Base64 data found in a MIME part.");
+    }
+
+    const paddedBase64 = compactBase64.padEnd(
+        compactBase64.length + ((4 - compactBase64.length % 4) % 4),
+        "="
     );
+
+    const binary = atob(paddedBase64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    let decodedBody;
+
+    try {
+
+        decodedBody = new TextDecoder("utf-8", {
+            fatal: true
+        }).decode(bytes);
+
+    } catch (error) {
+
+        throw new Error("Base64 MIME content is not valid UTF-8 text.");
+    }
+
+    const headerResult = updateExistingHeader(
+        partHeaders,
+        "Content-Transfer-Encoding",
+        "7bit"
+    );
+
+    return {
+        headers: headerResult.headers,
+        body: decodedBody
+    };
 }
-
-
-// ======================================
-// MAIN PROCESS
-// ======================================
 
 function processEmail() {
 
-    const input =
-        document.getElementById("emailInput").value;
-
-    const output =
-        document.getElementById("output");
+    const raw = document.getElementById("emailInput").value;
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
 
     output.value = "";
+    status.textContent = "";
 
-    if (!input.trim()) {
-        setStatus("Please paste your EML content first.", false);
+    if (!raw.trim()) {
+
+        status.style.color = "#d64545";
+        status.textContent = "Please paste your complete EML content first.";
+
         return;
     }
 
-    let processed = normalizeLineEndings(input);
-
-    let decodedCount = 0;
-
-
-    // STEP 1: RAW BASE64 CHECK
-
-    const rawDecoded = decodeRawBase64(processed);
-
-    if (rawDecoded !== null) {
-
-        processed = rawDecoded;
-        decodedCount++;
-
-    } else {
-
-        // STEP 2: MIME BASE64 PROCESSING
-
-        processed = processMimeEntity(processed);
-    }
-
-
-    // STEP 3: REMOVE BOUNDARY LINES
-
-    processed = removeBoundaryLines(processed);
-
-
-    // STEP 4: SPLIT EMAIL
-
-    const parts = splitEmail(processed);
-
-
-    // RAW HTML/TEXT OUTPUT
+    const parts = splitEmail(raw);
 
     if (!parts) {
 
-        output.value = addFinalStyleClosing(processed);
+        status.style.color = "#d64545";
 
-        setStatus(
-            "Processing complete. " +
-            (decodedCount
-                ? "Raw Base64 decoded successfully."
-                : "No valid raw Base64 detected.")
-        );
+        status.textContent =
+            "Could not identify the email headers. Please paste the complete raw EML content.";
 
         return;
     }
 
+    let headers = parts.headers;
 
-    // STEP 5: REMOVE LIST-ID HEADER
-
-    let headers = removeListIdHeader(parts.headers);
-
-
-    // STEP 6: BUILD FROM VALUE
-
-    const fromValue =
-        document.getElementById("from").value +
-        "<" +
-        document.getElementById("listid").value +
-        ">";
-
-
-    // STEP 7: UPDATE REQUIRED HEADERS
-    // List-ID is intentionally excluded.
+    const updatedHeaders = [];
 
     const replacements = [
 
@@ -878,7 +708,16 @@ function processEmail() {
 
         {
             name: "From",
-            value: fromValue
+            value:
+                document.getElementById("from").value +
+                "<" +
+                document.getElementById("listid").value +
+                ">"
+        },
+
+        {
+            name: "List-ID",
+            value: document.getElementById("listid").value
         },
 
         {
@@ -902,48 +741,87 @@ function processEmail() {
         );
 
         headers = result.headers;
+
+        if (result.updated) {
+            updatedHeaders.push(item.name);
+        }
     }
 
+    /*
+     * Decode only MIME sections whose own header says Base64.
+     * The other MIME sections remain unchanged.
+     */
+    let bodyAfterBase64 = parts.body;
+    let decodedBase64Parts = 0;
 
-    // STEP 8: REMOVE LIST-ID AGAIN
-    // Ensures it cannot remain in output.
+    try {
 
-    headers = removeListIdHeader(headers);
+        const base64Result = decodeBase64MimeParts(
+            headers,
+            bodyAfterBase64
+        );
 
+        // Important: apply updated top-level headers for single-part emails.
+        headers = base64Result.headers || headers;
 
-    // STEP 9: FINAL OUTPUT
+        bodyAfterBase64 = base64Result.body;
+        decodedBase64Parts = base64Result.decodedCount;
 
-    let finalOutput =
-        headers +
-        "\n\n" +
-        parts.body;
+    } catch (error) {
 
-    finalOutput = removeBoundaryLines(finalOutput);
-    finalOutput = addFinalStyleClosing(finalOutput);
+        status.style.color = "#d64545";
+        status.textContent = "Base64 decode failed: " + error.message;
 
-    output.value = finalOutput;
+        return;
+    }
 
+    /*
+     * Existing style/final-boundary processor remains unchanged.
+     */
+    const processedBody = processStyleClosingTags(bodyAfterBase64);
 
-    setStatus(
-        "Processing complete. " +
-        "Base64 processing finished. " +
-        "Updated headers: Subject, From, To, Date. " +
-        "List-ID header removed."
-    );
+    output.value = headers + parts.separator + processedBody;
+
+    if (updatedHeaders.length > 0) {
+
+        status.style.color = "#267346";
+
+        status.textContent =
+            "Processing complete. Updated existing headers: " +
+            updatedHeaders.join(", ") +
+            ". " +
+            (
+                decodedBase64Parts
+                    ? decodedBase64Parts + " Base64 MIME part(s) decoded; CTE changed to 7bit. "
+                    : ""
+            ) +
+            "Style tags and final boundary processed.";
+
+    } else {
+
+        status.style.color = "#b36b00";
+
+        status.textContent =
+            "No matching headers were found. " +
+            (
+                decodedBase64Parts
+                    ? decodedBase64Parts + " Base64 MIME part(s) decoded; CTE changed to 7bit. "
+                    : ""
+            ) +
+            "Style tags and final boundary processed.";
+    }
 }
-
-
-// ======================================
-// COPY OUTPUT
-// ======================================
 
 async function copyOutput() {
 
-    const output =
-        document.getElementById("output");
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
 
     if (!output.value) {
-        setStatus("There is no output to copy.", false);
+
+        status.style.color = "#d64545";
+        status.textContent = "There is no output to copy.";
+
         return;
     }
 
@@ -951,7 +829,8 @@ async function copyOutput() {
 
         await navigator.clipboard.writeText(output.value);
 
-        setStatus("Output copied successfully.");
+        status.style.color = "#267346";
+        status.textContent = "Output copied successfully.";
 
     } catch (error) {
 
@@ -960,31 +839,29 @@ async function copyOutput() {
 
         const success = document.execCommand("copy");
 
-        setStatus(
-            success
-                ? "Output copied successfully."
-                : "Copy failed. Please copy manually.",
-            success
-        );
+        status.style.color = success ? "#267346" : "#d64545";
+
+        status.textContent = success
+            ? "Output copied successfully."
+            : "Copy failed. Please copy the selected text manually.";
     }
 }
 
-
-// ======================================
-// DOWNLOAD FILE
-// ======================================
-
 function downloadFile(filename, content, mimeType) {
 
+    const status = document.getElementById("status");
+
     if (!content) {
-        setStatus("There is no output to download.", false);
+
+        status.style.color = "#d64545";
+        status.textContent = "There is no output to download.";
+
         return;
     }
 
-    const blob = new Blob(
-        [content],
-        { type: mimeType }
-    );
+    const blob = new Blob([content], {
+        type: mimeType
+    });
 
     const url = URL.createObjectURL(blob);
 
@@ -996,14 +873,10 @@ function downloadFile(filename, content, mimeType) {
     document.body.appendChild(link);
 
     link.click();
-
     link.remove();
 
-    setTimeout(() => {
-        URL.revokeObjectURL(url);
-    }, 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
 
 function downloadEML() {
 
@@ -1014,7 +887,6 @@ function downloadEML() {
     );
 }
 
-
 function downloadTXT() {
 
     downloadFile(
@@ -1024,23 +896,19 @@ function downloadTXT() {
     );
 }
 
-
-// ======================================
-// CLEAR ALL
-// ======================================
-
 function clearAll() {
 
     document.getElementById("emailInput").value = "";
     document.getElementById("output").value = "";
     document.getElementById("status").textContent = "";
 
-    document.getElementById("subject").value = "{sub}";
-    document.getElementById("from").value = "{from}";
+    document.getElementById("subject").value = "{rand15}";
+    document.getElementById("from").value = "{rand4}";
     document.getElementById("listid").value = "{listid}";
     document.getElementById("to").value = "{to}";
     document.getElementById("date").value = "{hdt}";
 }
+
 </script>
 
 </body>
